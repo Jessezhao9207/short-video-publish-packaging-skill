@@ -6,7 +6,7 @@
 
 很多创作者视频拍完以后，最耗时间的不是剪辑，而是发布前后的杂活：
 
-- 封面怎么做
+- 封面怎么做，能不能直接生成封面图
 - 标题怎么写
 - 描述怎么补充
 - 标签怎么配
@@ -15,12 +15,16 @@
 
 这个 Skill 把这些动作整理成一套固定流程，让你每条视频都可以按同一个标准生成发布包。
 
+封面部分不是只给文字方案。它会先生成 3 个封面方向，再推荐 1 个最适合账号和平台的方向，并调用可用的图像生成模型生成具体封面图片。
+
 ## 它会输出什么
 
 使用后会得到：
 
 - 视频发布核心
 - 3 个封面方案
+- 推荐封面的成图提示词
+- 由图像生成模型生成的封面图片
 - 标题候选
 - 发布描述
 - 标签建议
@@ -49,6 +53,13 @@ short-video-publish-packaging/
 ├── README.md
 ├── agents/
 │   └── openai.yaml
+├── assets/
+│   └── cover-benchmarks/
+│       ├── 01-ai-workflow-5-accounts.jpg
+│       ├── 02-feishu-ai-workflow.jpg
+│       ├── 03-ai-agent-skill-mkt.jpg
+│       ├── 04-ai-monetization-workflow.jpg
+│       └── 05-codex-social-cards.jpg
 └── references/
     └── cover-benchmark-ai-workflow.md
 ```
@@ -56,6 +67,7 @@ short-video-publish-packaging/
 | 文件 | 作用 |
 | --- | --- |
 | `SKILL.md` | Skill 的核心工作流 |
+| `assets/cover-benchmarks/` | 5 张 AI 工作流爆款封面样本图 |
 | `references/cover-benchmark-ai-workflow.md` | AI 工作流领域的爆款封面参考库 |
 | `agents/openai.yaml` | Skill 在 Codex 里的展示信息 |
 
@@ -74,6 +86,9 @@ short-video-publish-packaging/
 
 我的目标平台：
 小红书 / 抖音 / 视频号
+
+封面要求：
+请给我 3 个封面方案，并用推荐方案直接生成一张封面图片。
 ```
 
 然后把你的视频字幕、视频生产包或成片说明发给 Codex。
@@ -113,5 +128,6 @@ short-video-publish-packaging/
 - 只参考爆款结构，不照搬文案和人设。
 - 不承诺“保证爆款”“保证变现”“一定涨粉”。
 - 不把所有视频固定成 60 秒。
+- 封面不能只停留在方案，用户要求出图时要调用图像生成模型生成图片。
 - 优先保留自己的账号风格。
 - 发布后一定要复盘，让数据和评论回流到下一轮选题。
